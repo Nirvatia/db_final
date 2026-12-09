@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf with context %}
+{% block title %}Вход · Студенческое радио{% endblock %}
+{% block content %}
+<div class="form-panel form-panel-compact">
+    <div class="card">
+        <h1 class="panel-title">Вход в систему</h1>
+        <form action="/login" method="post">
+            {{ csrf() }}
+            <div class="mb-2">
+                <label for="login-username">Логин</label><input type="text" id="login-username" name="username" maxlength="50" autocomplete="username" class="form-control" placeholder="Логин" required>
+            </div>
+            <div class="mb-2">
+                <label for="login-password">Пароль</label><input type="password" id="login-password" name="password" maxlength="256" autocomplete="current-password" class="form-control" placeholder="Пароль" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mb-2">Войти</button>
+        </form>
+        <div class="form-links">
+            <a href="/register" style="font-size: 0.9rem;">Нет аккаунта? Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

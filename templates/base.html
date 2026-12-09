@@ -1,0 +1,42 @@
+{% from "components.html" import csrf with context %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Студенческое радио{% endblock %}</title>
+    <meta name="theme-color" content="#151020">
+    <link href="{{ url_for('static', path='radio.css') }}" rel="stylesheet">
+    <script defer src="{{ url_for('static', path='app.js') }}"></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand" href="/">
+                <span class="brand-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="brand-name">Студенческое<br>радио</span>
+            </a>
+            {% if user %}
+            <nav class="tabs" aria-label="Основная навигация">
+                {% for tab, path, label in [('students', '/', 'Студенты'), ('groups', '/groups', 'Группы'), ('courses', '/courses', 'Курсы')] %}
+                    <a class="tab{% if active_tab == tab %} active{% endif %}" href="{{ path }}"{% if active_tab == tab %} aria-current="page"{% endif %}>{{ label }}</a>
+                {% endfor %}
+            </nav>
+            <div class="account">
+                <span class="user-name">{{ user.username }}{% if user.is_admin %} <span class="badge bg-warning">Администратор</span>{% endif %}</span>
+                <form action="/logout" method="post" class="m-0">
+                    {{ csrf() }}
+                    <button class="btn btn-sm account-exit" type="submit">Выйти</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </header>
+    <main class="container">
+        {% if error %}
+            <div class="alert-danger" role="alert">{{ error }}</div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

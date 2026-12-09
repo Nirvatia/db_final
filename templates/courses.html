@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, row_actions, page_heading with context %}
+{% block title %}Курсы · Студенческое радио{% endblock %}
+{% block content %}
+{{ page_heading("Курсы") }}
+
+<div class="course-workspace{% if user.is_admin %} has-forms{% endif %}">
+    <section class="ledger" aria-labelledby="courses-ledger">
+        <div class="card-heading">
+            <div class="ledger-title">
+                <h2 id="courses-ledger">Реестр курсов</h2>
+                <span class="record-count" aria-label="Записей: {{ courses | length }}">{{ courses | length }}</span>
+            </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="courses-ledger">
+            <table class="table table-striped courses-table">
+                <thead>
+                    <tr>
+                        <th scope="col">№</th>
+                        <th scope="col">Название</th>
+                        <th scope="col">Цена</th>
+                        <th scope="col">Описание</th>
+                        <th scope="col">Студентов</th>
+                        {% if user.is_admin %}<th scope="col">Действия</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in courses %}
+                    <tr>
+                        <td>{{ c.course_id }}</td>
+                        <td><strong>{{ c.name }}</strong></td>
+                        <td>{{ c.price }} ₽</td>
+                        <td>{{ c.description or '—' }}</td>
+                        <td>{{ c.students | length }}</td>
+                        {% if user.is_admin %}
+                        {{ row_actions("/courses/" ~ c.course_id) }}
+                        {% endif %}
+                    </tr>
+                    {% else %}
+                    <tr><td class="text-muted" colspan="{{ 6 if user.is_admin else 5 }}">Записей пока нет.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% if user.is_admin %}
+    <div class="course-forms">
+        <section class="intake">
+            <h2>Добавить курс</h2>
+            <form action="/courses/add" method="post">
+                {{ csrf() }}
+                <div class="mb-2">
+                    <label for="courses-name">Название курса</label>
+                    <input type="text" id="courses-name" name="name" class="form-control" maxlength="20" required>
+                </div>
+                <div class="mb-2">
+                    <label for="courses-price">Цена, ₽</label>
+                    <input type="number" step="0.01" min="0" max="99999999.99" id="courses-price" name="price" class="form-control" placeholder="Цена" value="0.00">
+                </div>
+                <div class="mb-2">
+                    <label for="courses-description">Описание</label>
+                    <input type="text" id="courses-description" name="description" maxlength="1000" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-success w-100">Создать курс</button>
+            </form>
+        </section>
+        <section class="intake">
+            <h2>Записать на курс</h2>
+            <form action="/courses/enroll" method="post">
+                {{ csrf() }}
+                <div class="mb-2">
+                    <label for="courses-student-id">Студент</label>
+                    <select id="courses-student-id" name="student_id" class="form-select" required>
+                        <option value="">Выберите студента</option>
+                        {% for s in students %}<option value="{{ s.student_id }}">{{ s.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label for="courses-course-id">Курс</label>
+                    <select id="courses-course-id" name="course_id" class="form-select" required>
+                        <option value="">Выберите курс</option>
+                        {% for c in courses %}<option value="{{ c.course_id }}">{{ c.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-warning w-100">Записать</button>
+            </form>
+        </section>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

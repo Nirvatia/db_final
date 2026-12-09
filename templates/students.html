@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, row_actions, page_heading with context %}
+{% block title %}Студенты · Студенческое радио{% endblock %}
+{% block content %}
+{{ page_heading("Студенты") }}
+
+{% if user.is_admin %}
+<div class="card intake mb-4">
+    <h2>Добавить студента</h2>
+    <form action="/students/add" method="post" class="row">
+        {{ csrf() }}
+        <div class="col-md-3">
+            <label for="students-name">ФИО</label>
+            <input type="text" id="students-name" name="name" maxlength="100" class="form-control" placeholder="Иван Иванов" required>
+        </div>
+        <div class="col-md-3">
+            <label for="students-email">Email</label>
+            <input type="email" id="students-email" name="email" maxlength="100" class="form-control" placeholder="ivan@example.org" required>
+        </div>
+        <div class="col-md-2">
+            <label for="students-age">Возраст</label>
+            <input type="number" id="students-age" name="age" min="16" max="2147483647" class="form-control" placeholder="От 16" required>
+        </div>
+        <div class="col-md-2">
+            <label for="students-group-id">Группа</label>
+            <select id="students-group-id" name="group_id" class="form-select">
+                <option value="">Без группы</option>
+                {% for g in groups %}<option value="{{ g.group_id }}">{{ g.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2"><button type="submit" class="btn btn-dark w-100">Добавить</button></div>
+    </form>
+</div>
+{% endif %}
+
+<div class="card ledger">
+    <div class="card-heading">
+        <div class="ledger-title">
+            <h2>Ведомость студентов</h2>
+            <span class="record-count" aria-label="Записей: {{ students | length }}">{{ students | length }}</span>
+        </div>
+        <form action="/" method="get" class="filter-form">
+            <select name="group_id" aria-label="Группа" class="form-select">
+                <option value="">Все группы</option>
+                {% for g in groups %}
+                    <option value="{{ g.group_id }}" {% if selected_group == g.group_id %}selected{% endif %}>{{ g.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Фильтр</button>
+        </form>
+    </div>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Ведомость студентов">
+    <table class="table table-striped students-table">
+        <thead>
+            <tr>
+                <th scope="col">№</th>
+                <th scope="col">Имя</th>
+                <th scope="col">Возраст</th>
+                <th scope="col">Email</th>
+                <th scope="col">Группа</th>
+                <th scope="col">Студ. билет</th>
+                <th scope="col">Курсы</th>
+                {% if user.is_admin %}<th scope="col">Действия</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.student_id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.age }}</td>
+                <td>{{ s.email }}</td>
+                <td>{% if s.group %}<span class="badge bg-info">{{ s.group.name }}</span>{% else %}—{% endif %}</td>
+                <td>
+                    {% if s.card %}
+                        <span class="issued-stamp"><small>Выдан</small>{{ s.card.card_number }}</span>
+                    {% elif user.is_admin %}
+                        <form action="/students/{{ s.student_id }}/issue-card" method="post" class="m-0">
+                            {{ csrf() }}
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Выдать</button>
+                        </form>
+                    {% else %}
+                        <span class="text-muted">Не выдан</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% for c in s.courses %}<span class="badge bg-secondary">{{ c.name }}</span>{% else %}—{% endfor %}
+                </td>
+                {% if user.is_admin %}
+                {{ row_actions("/students/" ~ s.student_id) }}
+                {% endif %}
+            </tr>
+            {% else %}
+            <tr><td class="text-muted" colspan="{{ 8 if user.is_admin else 7 }}">Записей пока нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

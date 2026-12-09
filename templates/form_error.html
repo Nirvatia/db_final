@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Проверьте форму · Студенческое радио{% endblock %}
+{% block content %}
+<div class="card form-panel">
+    <h1 class="panel-title">Проверьте данные в форме</h1>
+    <ul>
+        {% for field in fields %}
+        <li>{{ field }}</li>
+        {% endfor %}
+    </ul>
+    <a class="btn btn-primary" href="{{ back_url }}">Вернуться к форме</a>
+</div>
+{% endblock %}

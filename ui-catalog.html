@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Студенческое радио · каталог экранов</title>
+    <style>
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f7efff;
+    background: #151020;
+    --canvas: #151020;
+    --panel: #211830;
+    --deck: #2a1e3d;
+    --well: #180f24;
+    --white: #f7efff;
+    --muted: #c4b5d4;
+    --lavender: #d7bcff;
+    --lavender-bright: #e8d6ff;
+    --orange: #ffa65d;
+    --orange-bright: #ffc184;
+    --ink: #1b1129;
+    --border: #5e4d73;
+    --rule: #453552;
+    --danger: #ffc2c4;
+    --display: "Arial Black", "Segoe UI", sans-serif;
+    --mono: Consolas, "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+a { color: var(--lavender); text-underline-offset: .2em; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+.container {
+    width: min(1280px, calc(100% - 88px));
+    margin-inline: auto;
+}
+
+.masthead {
+    background: #100b19;
+    border-bottom: 1px solid var(--rule);
+}
+
+.masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 72px;
+    gap: 12px 30px;
+    padding-block: 10px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.brand:hover { color: var(--orange); }
+.brand-name { font: 800 .98rem/.97 "Segoe UI", sans-serif; letter-spacing: -.025em; }
+
+.brand-signal {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 30px;
+    color: var(--orange);
+}
+.brand-signal i { display: block; width: 3px; height: 9px; background: currentColor; }
+.brand-signal i:nth-child(2) { height: 21px; }
+.brand-signal i:nth-child(3) { height: 30px; }
+.brand-signal i:nth-child(4) { height: 14px; }
+
+.tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 5px;
+    margin-right: auto;
+}
+.tab {
+    padding: 8px 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 650;
+    transition: background-color 120ms, color 120ms;
+}
+.tab:hover { background: var(--deck); color: var(--white); }
+.tab.active { background: var(--lavender); color: var(--ink); }
+.tab.active:hover { background: var(--lavender-bright); }
+
+.account, .row-actions, .form-actions, .filter-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.account { flex-wrap: wrap; gap: 8px 13px; }
+.user-name { color: var(--muted); font-size: .84rem; }
+.user-name .badge { margin-left: 4px; }
+
+main.container { padding-block: 28px 56px; }
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    min-height: 159px;
+    margin-bottom: 26px;
+    padding: 20px 29px;
+    background: #332052;
+    border-bottom: 1px solid #6f5495;
+    overflow: hidden;
+}
+
+.page-title {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin: 0;
+    color: var(--lavender);
+    font: 900 clamp(2.6rem, 7.7vw, 6.4rem)/1 var(--display);
+    letter-spacing: -.063em;
+}
+
+.station-signal {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    flex: 1 1 370px;
+    gap: clamp(4px, .7vw, 11px);
+    height: clamp(70px, 11vw, 133px);
+    max-width: 430px;
+    opacity: .94;
+}
+
+.station-signal span {
+    display: block;
+    flex: 1 1 0;
+    min-width: 2px;
+    height: var(--level);
+    background: var(--lavender);
+}
+.station-signal span:nth-child(-n + 4) { opacity: .37; }
+.station-signal span:nth-child(n + 5):nth-child(-n + 9) { opacity: .68; }
+.station-signal span:nth-child(n + 15) { background: var(--orange); }
+
+.intake h2, .ledger h2, .panel-title {
+    margin: 0 0 14px;
+    color: var(--white);
+    font-size: 1.24rem;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -.025em;
+}
+.panel-title { font-size: clamp(1.7rem, 5vw, 2.45rem); }
+
+.course-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+.course-forms {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+.course-forms .btn { margin-top: 3px; }
+
+.intake, .form-panel {
+    padding: 16px 18px 18px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+}
+.intake .row { align-items: end; }
+
+.card-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 14px 14px 12px;
+}
+.ledger {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+}
+.ledger-title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+}
+.ledger-title h2 { margin: 0; }
+.record-count { color: var(--orange); font: 700 .88rem/1 var(--mono); }
+
+.form-panel { max-width: 540px; }
+.form-panel-compact { max-width: 390px; }
+.form-links { margin-top: 12px; font-size: .88rem; }
+.filter-form { min-width: 0; }
+.filter-form .form-select { width: min(185px, 100%); min-height: 35px; }
+
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.col-md-4 { flex: 2 1 250px; min-width: 0; }
+.col-md-3 { flex: 2 1 150px; min-width: 0; }
+.col-md-2 { flex: 1 1 115px; min-width: 0; }
+.mb-2 { margin-bottom: 11px; }
+.mb-4 { margin-bottom: 19px; }
+.m-0 { margin: 0; }
+.w-100 { width: 100%; }
+
+.form-control, .form-select {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--well);
+    color: var(--white);
+    font-size: .92rem;
+    transition: background-color 120ms, border-color 120ms;
+}
+.form-control::placeholder { color: var(--muted); }
+.form-control:hover, .form-select:hover { border-color: var(--lavender); }
+.form-control:focus, .form-select:focus {
+    border-color: var(--lavender);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--lavender);
+    background-color: #3a2854;
+    caret-color: var(--orange);
+}
+@media (forced-colors: active) {
+    .form-control:focus, .form-select:focus { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: .81rem;
+    font-weight: 650;
+}
+
+.btn {
+    --button-bg: var(--orange);
+    --button-ink: var(--ink);
+    --button-border: var(--orange);
+    --hover-bg: var(--orange-bright);
+    --hover-ink: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 7px 13px;
+    border: 1px solid var(--button-border);
+    border-radius: 0;
+    background: var(--button-bg);
+    color: var(--button-ink);
+    font-size: .87rem;
+    font-weight: 750;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 110ms, color 110ms, box-shadow 110ms, transform 110ms;
+}
+.btn:is(:hover, :focus-visible) {
+    border-color: var(--hover-bg);
+    background: var(--hover-bg);
+    color: var(--hover-ink);
+}
+.btn:not(.btn-sm):hover { box-shadow: 0 3px 0 #7f432d; transform: translateY(-2px); }
+.btn:not(.btn-sm):active { box-shadow: none; transform: translateY(0); }
+.btn-sm { min-height: 31px; padding: 4px 7px; font-size: .8rem; }
+.btn-warning, .btn-outline-primary, .account-exit {
+    --button-bg: transparent;
+    --button-ink: var(--lavender);
+    --button-border: var(--border);
+    --hover-bg: var(--lavender);
+}
+.form-actions a {
+    --button-bg: transparent;
+    --button-ink: var(--lavender);
+    --button-border: var(--border);
+    --hover-bg: var(--lavender);
+}
+
+.row-actions { gap: 5px; }
+.row-actions .btn { --button-border: transparent; }
+.row-actions .btn-danger {
+    --button-bg: transparent;
+    --button-ink: var(--danger);
+    --hover-bg: var(--danger);
+}
+
+.table-scroll { overflow-x: auto; scrollbar-color: #967eab var(--panel); }
+.table {
+    width: 100%;
+    min-width: 490px;
+    border-collapse: collapse;
+    font-size: .875rem;
+}
+.students-table { min-width: 845px; }
+.courses-table { min-width: 595px; }
+
+.table th, .table td {
+    padding: 11px 9px;
+    text-align: left;
+    vertical-align: middle;
+}
+.table th:first-child, .table td:first-child { padding-left: 14px; }
+.table th:last-child, .table td:last-child { padding-right: 14px; }
+.table th {
+    border-block: 1px solid var(--rule);
+    background: var(--deck);
+    color: var(--lavender);
+    font: 700 .76rem/1.26 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.table td {
+    border-bottom: 1px solid var(--rule);
+    background: #1d142a;
+    overflow-wrap: break-word;
+}
+.table tr:last-child td { border-bottom: 0; }
+.table td:first-child { color: var(--muted); font-family: var(--mono); }
+.table td[colspan] { font-family: inherit; padding-block: 20px; }
+.table-striped tbody tr:nth-of-type(even) td { background: #241a33; }
+.students-table td:nth-child(2) { font-weight: 700; }
+.courses-table td:nth-child(3), .courses-table td:nth-child(5) { white-space: nowrap; }
+
+.table tbody tr:hover td, .table tbody tr:focus-within td {
+    background: var(--lavender);
+    color: var(--ink);
+}
+.table tbody tr:is(:hover, :focus-within) :is(.badge, .issued-stamp, .text-muted) {
+    color: var(--ink);
+    background: transparent;
+}
+.table tbody tr:is(:hover, :focus-within) .btn {
+    --button-ink: var(--ink);
+    --hover-bg: var(--ink);
+    --hover-ink: var(--white);
+}
+.table tbody tr:is(:hover, :focus-within) .btn-danger {
+    --button-ink: #662b40;
+    --hover-bg: #662b40;
+}
+
+.badge {
+    display: inline-block;
+    margin: 1px 2px 1px 0;
+    padding: 3px 5px;
+    background: #3c2a52;
+    color: var(--lavender);
+    font-size: .75rem;
+    line-height: 1.2;
+}
+.bg-info { font-family: var(--mono); }
+.bg-warning { color: var(--orange); background: #382437; }
+
+.issued-stamp {
+    display: inline-grid;
+    gap: 2px;
+    padding: 3px 4px;
+    border: 1px solid currentColor;
+    color: var(--orange);
+    font: 700 .72rem/1.1 var(--mono);
+    white-space: nowrap;
+}
+.issued-stamp small { font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }
+.text-muted { color: var(--muted); }
+
+.alert-danger {
+    margin-bottom: 15px;
+    padding: 11px 13px;
+    border: 1px solid #9a526e;
+    background: #412031;
+    color: var(--danger);
+}
+
+@media (min-width: 1050px) {
+    .course-workspace.has-forms { grid-template-columns: minmax(0, 1fr) clamp(242px, 24vw, 310px); }
+}
+@media (min-width: 670px) and (max-width: 1049px) {
+    .course-forms { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+    .container { width: calc(100% - 32px); }
+    main.container { padding-block: 17px 42px; }
+    .masthead-inner { min-height: 65px; gap: 8px 16px; }
+    .tabs { order: 1; flex-basis: 100%; }
+    .page-heading { min-height: 112px; padding: 14px 15px; margin-bottom: 18px; }
+    .station-signal { gap: 3px; }
+    .station-signal span:nth-child(-n + 7) { display: none; }
+}
+@media (max-width: 420px) {
+    .page-title { font-size: 2.75rem; }
+    .station-signal span:nth-child(n + 8):nth-child(-n + 12) { display: none; }
+    .form-actions { flex-wrap: wrap; }
+    .col-md-2, .col-md-3 { flex-basis: calc(50% - 6px); }
+}
+@media (max-width: 360px) {
+    .page-title { font-size: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .btn, .tab, .form-control, .form-select { transition: none; }
+    .btn:not(.btn-sm):hover { transform: none; }
+}
+
+/* Обрамление каталога. Интерфейс приложения выше использует его собственные классы. */
+.catalog-index { padding-block: 22px 4px; }
+.catalog-index h1 { font-size: clamp(1.4rem, 3.5vw, 2rem); margin: 0 0 7px; }
+.catalog-index p { margin: 0 0 14px; color: var(--muted); }
+.catalog-links { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 7px; }
+.catalog-screen { margin-top: 21px; scroll-margin-top: 12px; }
+.catalog-caption {
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto 6px;
+    color: var(--muted);
+    font-size: .79rem;
+    font-weight: 650;
+}
+.screen-body { padding-block: 17px 30px; }
+.catalog-screen + .catalog-screen { border-top: 1px dashed var(--rule); padding-top: 15px; }
+.catalog-screen .masthead .container { width: min(1280px, calc(100% - 32px)); }
+    </style>
+</head>
+<body>
+<!--
+Статичный каталог текущего веб-приложения для редизайна.
+Три раздела поддерживают просмотр, добавление, редактирование и удаление записей.
+Студент может состоять в группе, получить студенческий билет и быть записан на несколько курсов.
+Администратор управляет записями. Обычный пользователь читает списки и может фильтровать студентов.
+Весь CSS встроен, данные вымышлены. Ссылки оглавления ведут только к разделам этого файла.
+-->
+<header class="catalog-index container">
+    <h1>Студенческое радио</h1>
+    <p>Каталог экранов и состояний приложения</p>
+    <nav class="catalog-links" aria-label="Содержание каталога">
+        <a href="#students">Студенты</a>
+        <a href="#groups">Группы</a>
+        <a href="#courses">Курсы и запись на курс</a>
+        <a href="#edit-student">Редактирование студента</a>
+        <a href="#edit-group">Редактирование группы</a>
+        <a href="#edit-course">Редактирование курса</a>
+        <a href="#login">Вход</a>
+        <a href="#register">Регистрация</a>
+        <a href="#viewer">Список студентов для обычного пользователя</a>
+        <a href="#empty">Пустой список</a>
+        <a href="#alert">Ошибка сохранения</a>
+        <a href="#form-error">Ошибка заполнения формы</a>
+        <a href="#login-error">Неверный логин или пароль</a>
+    </nav>
+</header>
+<main>
+    <section class="catalog-screen" id="students" aria-labelledby="students-caption">
+        <h2 class="catalog-caption" id="students-caption">Студенты</h2>
+<header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand">
+                <span class="brand-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="brand-name">Студенческое<br>радио</span>
+            </a>
+            
+            <nav class="tabs" aria-label="Основная навигация">
+                
+                    <a class="tab active" aria-current="page">Студенты</a>
+                
+                    <a class="tab">Группы</a>
+                
+                    <a class="tab">Курсы</a>
+                
+            </nav>
+            <div class="account">
+                <span class="user-name">radio_admin <span class="badge bg-warning">Администратор</span></span>
+                <div class="m-0">
+                    <button class="btn btn-sm account-exit" type="button">Выйти</button>
+                </div>
+            </div>
+            
+        </div>
+    </header>
+<div class="container screen-body">
+<div class="page-heading">
+    <h1 class="page-title">Студенты</h1>
+    <div class="station-signal" aria-hidden="true">
+        
+        <span style="--level: 10%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 26%"></span>
+        
+        <span style="--level: 13%"></span>
+        
+        <span style="--level: 37%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 34%"></span>
+        
+        <span style="--level: 69%"></span>
+        
+        <span style="--level: 92%"></span>
+        
+        <span style="--level: 48%"></span>
+        
+        <span style="--level: 65%"></span>
+        
+        <span style="--level: 98%"></span>
+        
+        <span style="--level: 79%"></span>
+        
+        <span style="--level: 45%"></span>
+        
+        <span style="--level: 70%"></span>
+        
+        <span style="--level: 42%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 28%"></span>
+        
+        <span style="--level: 38%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 23%"></span>
+        
+        <span style="--level: 12%"></span>
+        
+    </div>
+</div>
+
+
+
+<div class="card intake mb-4">
+    <h2>Добавить студента</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <label for="students-students-name">ФИО</label>
+            <input type="text" id="students-students-name" name="name" maxlength="100" class="form-control" placeholder="Иван Иванов" required>
+        </div>
+        <div class="col-md-3">
+            <label for="students-students-email">Email</label>
+            <input type="email" id="students-students-email" name="email" maxlength="100" class="form-control" placeholder="ivan@example.org" required>
+        </div>
+        <div class="col-md-2">
+            <label for="students-students-age">Возраст</label>
+            <input type="number" id="students-students-age" name="age" min="16" max="2147483647" class="form-control" placeholder="От 16" required>
+        </div>
+        <div class="col-md-2">
+            <label for="students-students-group-id">Группа</label>
+            <select id="students-students-group-id" name="group_id" class="form-select">
+                <option value="">Без группы</option>
+                <option value="1">ИС-21</option><option value="2">ПР-22</option><option value="3">ДЗ-23</option>
+            </select>
+        </div>
+        <div class="col-md-2"><button type="button" class="btn btn-dark w-100">Добавить</button></div>
+    </div>
+</div>
+
+
+<div class="card ledger">
+    <div class="card-heading">
+        <div class="ledger-title">
+            <h2>Ведомость студентов</h2>
+            <span class="record-count" aria-label="Записей: 3">3</span>
+        </div>
+        <div class="filter-form">
+            <select name="group_id" aria-label="Группа" class="form-select">
+                <option value="">Все группы</option>
+                
+                    <option value="1" >ИС-21</option>
+                
+                    <option value="2" >ПР-22</option>
+                
+                    <option value="3" >ДЗ-23</option>
+                
+            </select>
+            <button type="button" class="btn btn-primary btn-sm">Фильтр</button>
+        </div>
+    </div>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Ведомость студентов">
+    <table class="table table-striped students-table">
+        <thead>
+            <tr>
+                <th scope="col">№</th>
+                <th scope="col">Имя</th>
+                <th scope="col">Возраст</th>
+                <th scope="col">Email</th>
+                <th scope="col">Группа</th>
+                <th scope="col">Студ. билет</th>
+                <th scope="col">Курсы</th>
+                <th scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>1</td>
+                <td>Анна Волкова</td>
+                <td>19</td>
+                <td>anna@example.net</td>
+                <td><span class="badge bg-info">ИС-21</span></td>
+                <td>
+                    
+                        <span class="issued-stamp"><small>Выдан</small>ST-DEMO01</span>
+                    
+                </td>
+                <td>
+                    <span class="badge bg-secondary">Базы данных</span><span class="badge bg-secondary">Веб-разработка</span>
+                </td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+            <tr>
+                <td>2</td>
+                <td>Дмитрий Орлов</td>
+                <td>20</td>
+                <td>dmitry@example.net</td>
+                <td><span class="badge bg-info">ПР-22</span></td>
+                <td>
+                    
+                        <div class="m-0">
+                            <button type="button" class="btn btn-sm btn-outline-primary">Выдать</button>
+                        </div>
+                    
+                </td>
+                <td>
+                    <span class="badge bg-secondary">Веб-разработка</span>
+                </td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+            <tr>
+                <td>3</td>
+                <td>Мария Соколова</td>
+                <td>18</td>
+                <td>maria@example.net</td>
+                <td>—</td>
+                <td>
+                    
+                        <div class="m-0">
+                            <button type="button" class="btn btn-sm btn-outline-primary">Выдать</button>
+                        </div>
+                    
+                </td>
+                <td>
+                    —
+                </td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+        </tbody>
+    </table>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="groups" aria-labelledby="groups-caption">
+        <h2 class="catalog-caption" id="groups-caption">Группы</h2>
+<div class="container screen-body">
+<div class="page-heading">
+    <h1 class="page-title">Группы</h1>
+    <div class="station-signal" aria-hidden="true">
+        
+        <span style="--level: 10%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 26%"></span>
+        
+        <span style="--level: 13%"></span>
+        
+        <span style="--level: 37%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 34%"></span>
+        
+        <span style="--level: 69%"></span>
+        
+        <span style="--level: 92%"></span>
+        
+        <span style="--level: 48%"></span>
+        
+        <span style="--level: 65%"></span>
+        
+        <span style="--level: 98%"></span>
+        
+        <span style="--level: 79%"></span>
+        
+        <span style="--level: 45%"></span>
+        
+        <span style="--level: 70%"></span>
+        
+        <span style="--level: 42%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 28%"></span>
+        
+        <span style="--level: 38%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 23%"></span>
+        
+        <span style="--level: 12%"></span>
+        
+    </div>
+</div>
+
+
+
+<div class="card intake mb-4">
+    <h2>Создать новую группу</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <label for="groups-groups-name">Название группы</label>
+            <input type="text" id="groups-groups-name" name="name" maxlength="50" class="form-control" placeholder="Название группы (напр. ИС-21)" required>
+        </div>
+        <div class="col-md-2"><button type="button" class="btn btn-primary w-100">Создать</button></div>
+    </div>
+</div>
+
+
+<div class="card ledger">
+    <div class="card-heading">
+        <div class="ledger-title">
+            <h2>Реестр групп</h2>
+            <span class="record-count" aria-label="Записей: 3">3</span>
+        </div>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Реестр групп">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">№</th>
+                <th scope="col">Название группы</th>
+                <th scope="col">Кол-во студентов</th>
+                <th scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>1</td>
+                <td><strong>ИС-21</strong></td>
+                <td>1 чел.</td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+            <tr>
+                <td>2</td>
+                <td><strong>ПР-22</strong></td>
+                <td>1 чел.</td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+            <tr>
+                <td>3</td>
+                <td><strong>ДЗ-23</strong></td>
+                <td>0 чел.</td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+        </tbody>
+    </table>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="courses" aria-labelledby="courses-caption">
+        <h2 class="catalog-caption" id="courses-caption">Курсы и запись на курс</h2>
+<div class="container screen-body">
+<div class="page-heading">
+    <h1 class="page-title">Курсы</h1>
+    <div class="station-signal" aria-hidden="true">
+        
+        <span style="--level: 10%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 26%"></span>
+        
+        <span style="--level: 13%"></span>
+        
+        <span style="--level: 37%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 34%"></span>
+        
+        <span style="--level: 69%"></span>
+        
+        <span style="--level: 92%"></span>
+        
+        <span style="--level: 48%"></span>
+        
+        <span style="--level: 65%"></span>
+        
+        <span style="--level: 98%"></span>
+        
+        <span style="--level: 79%"></span>
+        
+        <span style="--level: 45%"></span>
+        
+        <span style="--level: 70%"></span>
+        
+        <span style="--level: 42%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 28%"></span>
+        
+        <span style="--level: 38%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 23%"></span>
+        
+        <span style="--level: 12%"></span>
+        
+    </div>
+</div>
+
+
+<div class="course-workspace has-forms">
+    <section class="ledger" aria-labelledby="courses-courses-ledger">
+        <div class="card-heading">
+            <div class="ledger-title">
+                <h2 id="courses-courses-ledger">Реестр курсов</h2>
+                <span class="record-count" aria-label="Записей: 3">3</span>
+            </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="courses-courses-ledger">
+            <table class="table table-striped courses-table">
+                <thead>
+                    <tr>
+                        <th scope="col">№</th>
+                        <th scope="col">Название</th>
+                        <th scope="col">Цена</th>
+                        <th scope="col">Описание</th>
+                        <th scope="col">Студентов</th>
+                        <th scope="col">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td>1</td>
+                        <td><strong>Базы данных</strong></td>
+                        <td>0.00 ₽</td>
+                        <td>Таблицы, связи и запросы</td>
+                        <td>1</td>
+                        
+                        
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                        
+                    </tr>
+                    
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Веб-разработка</strong></td>
+                        <td>1200.00 ₽</td>
+                        <td>HTML, CSS и серверные формы</td>
+                        <td>2</td>
+                        
+                        
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                        
+                    </tr>
+                    
+                    <tr>
+                        <td>3</td>
+                        <td><strong>Введение в дизайн</strong></td>
+                        <td>0.00 ₽</td>
+                        <td>—</td>
+                        <td>0</td>
+                        
+                        
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                        
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+    <div class="course-forms">
+        <section class="intake">
+            <h2>Добавить курс</h2>
+            <div>
+                <div class="mb-2">
+                    <label for="courses-courses-name">Название курса</label>
+                    <input type="text" id="courses-courses-name" name="name" class="form-control" maxlength="20" required>
+                </div>
+                <div class="mb-2">
+                    <label for="courses-courses-price">Цена, ₽</label>
+                    <input type="number" step="0.01" min="0" max="99999999.99" id="courses-courses-price" name="price" class="form-control" placeholder="Цена" value="0.00">
+                </div>
+                <div class="mb-2">
+                    <label for="courses-courses-description">Описание</label>
+                    <input type="text" id="courses-courses-description" name="description" maxlength="1000" class="form-control">
+                </div>
+                <button type="button" class="btn btn-success w-100">Создать курс</button>
+            </div>
+        </section>
+        <section class="intake">
+            <h2>Записать на курс</h2>
+            <div>
+                <div class="mb-2">
+                    <label for="courses-courses-student-id">Студент</label>
+                    <select id="courses-courses-student-id" name="student_id" class="form-select" required>
+                        <option value="">Выберите студента</option>
+                        <option value="1">Анна Волкова</option><option value="2">Дмитрий Орлов</option><option value="3">Мария Соколова</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label for="courses-courses-course-id">Курс</label>
+                    <select id="courses-courses-course-id" name="course_id" class="form-select" required>
+                        <option value="">Выберите курс</option>
+                        <option value="1">Базы данных</option><option value="2">Веб-разработка</option><option value="3">Введение в дизайн</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-warning w-100">Записать</button>
+            </div>
+        </section>
+    </div>
+    
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="edit-student" aria-labelledby="edit-student-caption">
+        <h2 class="catalog-caption" id="edit-student-caption">Редактирование студента</h2>
+<div class="container screen-body">
+<div class="form-panel">
+    <div class="card">
+        <h1 class="panel-title">Редактировать студента (ID: 1)</h1>
+        <div>
+            <div class="mb-2">
+                <label for="edit-student-name" class="text-muted">ФИО</label>
+                <input type="text" id="edit-student-name" name="name" maxlength="100" class="form-control" value="Анна Волкова" required>
+            </div>
+            <div class="mb-2">
+                <label for="edit-student-email" class="text-muted">Email</label>
+                <input type="email" id="edit-student-email" name="email" maxlength="100" class="form-control" value="anna@example.net" required>
+            </div>
+            <div class="mb-2">
+                <label for="edit-student-age" class="text-muted">Возраст</label>
+                <input type="number" id="edit-student-age" name="age" min="16" max="2147483647" class="form-control" value="19" required>
+            </div>
+            <div class="mb-4">
+                <label for="edit-student-group_id" class="text-muted">Группа</label>
+                <select id="edit-student-group_id" name="group_id" aria-label="Группа" class="form-select">
+                    <option value="">Без группы</option>
+                    
+                        <option value="1" selected>
+                            ИС-21
+                        </option>
+                    
+                        <option value="2" >
+                            ПР-22
+                        </option>
+                    
+                        <option value="3" >
+                            ДЗ-23
+                        </option>
+                    
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-success w-100">Сохранить</button>
+                <a class="btn btn-dark w-100" style="text-decoration: none;">Отмена</a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="edit-group" aria-labelledby="edit-group-caption">
+        <h2 class="catalog-caption" id="edit-group-caption">Редактирование группы</h2>
+<div class="container screen-body">
+<div class="form-panel">
+    <div class="card">
+        <h1 class="panel-title">Редактировать группу (ID: 1)</h1>
+        <div>
+            <div class="mb-4">
+                <label for="edit-group-name" class="text-muted">Название группы</label>
+                <input type="text" id="edit-group-name" name="name" class="form-control" value="ИС-21" maxlength="50" required>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-success w-100">Сохранить</button>
+                <a class="btn btn-dark w-100" style="text-decoration: none;">Отмена</a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="edit-course" aria-labelledby="edit-course-caption">
+        <h2 class="catalog-caption" id="edit-course-caption">Редактирование курса</h2>
+<div class="container screen-body">
+<div class="form-panel">
+    <div class="card">
+        <h1 class="panel-title">Редактировать курс (ID: 2)</h1>
+        <div>
+            <div class="mb-2">
+                <label for="edit-course-name" class="text-muted">Название курса</label>
+                <input type="text" id="edit-course-name" name="name" class="form-control" value="Веб-разработка" maxlength="20" required>
+            </div>
+            <div class="mb-2">
+                <label for="edit-course-price" class="text-muted">Цена (₽)</label>
+                <input type="number" step="0.01" min="0" max="99999999.99" id="edit-course-price" name="price" class="form-control" value="1200.00">
+            </div>
+            <div class="mb-4">
+                <label for="edit-course-description" class="text-muted">Описание</label>
+                <input type="text" id="edit-course-description" name="description" maxlength="1000" class="form-control" value="HTML, CSS и серверные формы">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-success w-100">Сохранить</button>
+                <a class="btn btn-dark w-100" style="text-decoration: none;">Отмена</a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="login" aria-labelledby="login-caption">
+        <h2 class="catalog-caption" id="login-caption">Вход</h2>
+<header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand">
+                <span class="brand-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="brand-name">Студенческое<br>радио</span>
+            </a>
+            
+        </div>
+    </header>
+<div class="container screen-body">
+<div class="form-panel form-panel-compact">
+    <div class="card">
+        <h1 class="panel-title">Вход в систему</h1>
+        <div>
+            <div class="mb-2">
+                <label for="login-login-username">Логин</label><input type="text" id="login-login-username" name="username" maxlength="50" autocomplete="username" class="form-control" placeholder="Логин" required>
+            </div>
+            <div class="mb-2">
+                <label for="login-login-password">Пароль</label><input type="password" id="login-login-password" name="password" maxlength="256" autocomplete="current-password" class="form-control" placeholder="Пароль" required>
+            </div>
+            <button type="button" class="btn btn-primary w-100 mb-2">Войти</button>
+        </div>
+        <div class="form-links">
+            <a style="font-size: 0.9rem;">Нет аккаунта? Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="register" aria-labelledby="register-caption">
+        <h2 class="catalog-caption" id="register-caption">Регистрация</h2>
+<div class="container screen-body">
+<div class="form-panel form-panel-compact">
+    <div class="card">
+        <h1 class="panel-title">Регистрация</h1>
+        <div>
+            <div class="mb-2">
+                <label for="register-register-username">Логин</label><input type="text" id="register-register-username" name="username" maxlength="50" autocomplete="username" class="form-control" placeholder="Придумайте логин" required>
+            </div>
+            <div class="mb-2">
+                <label for="register-register-password">Пароль</label><input type="password" id="register-register-password" name="password" minlength="8" maxlength="256" autocomplete="new-password" class="form-control" placeholder="Придумайте пароль" required>
+            </div>
+            <button type="button" class="btn btn-success w-100 mb-2">Создать аккаунт</button>
+        </div>
+        <div class="form-links">
+            <a style="font-size: 0.9rem;">Уже есть аккаунт? Войти</a>
+        </div>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="viewer" aria-labelledby="viewer-caption">
+        <h2 class="catalog-caption" id="viewer-caption">Список студентов для обычного пользователя</h2>
+<header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand">
+                <span class="brand-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="brand-name">Студенческое<br>радио</span>
+            </a>
+            
+            <nav class="tabs" aria-label="Основная навигация">
+                
+                    <a class="tab active" aria-current="page">Студенты</a>
+                
+                    <a class="tab">Группы</a>
+                
+                    <a class="tab">Курсы</a>
+                
+            </nav>
+            <div class="account">
+                <span class="user-name">listener</span>
+                <div class="m-0">
+                    <button class="btn btn-sm account-exit" type="button">Выйти</button>
+                </div>
+            </div>
+            
+        </div>
+    </header>
+<div class="container screen-body">
+<div class="page-heading">
+    <h1 class="page-title">Студенты</h1>
+    <div class="station-signal" aria-hidden="true">
+        
+        <span style="--level: 10%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 26%"></span>
+        
+        <span style="--level: 13%"></span>
+        
+        <span style="--level: 37%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 34%"></span>
+        
+        <span style="--level: 69%"></span>
+        
+        <span style="--level: 92%"></span>
+        
+        <span style="--level: 48%"></span>
+        
+        <span style="--level: 65%"></span>
+        
+        <span style="--level: 98%"></span>
+        
+        <span style="--level: 79%"></span>
+        
+        <span style="--level: 45%"></span>
+        
+        <span style="--level: 70%"></span>
+        
+        <span style="--level: 42%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 28%"></span>
+        
+        <span style="--level: 38%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 23%"></span>
+        
+        <span style="--level: 12%"></span>
+        
+    </div>
+</div>
+
+
+
+
+<div class="card ledger">
+    <div class="card-heading">
+        <div class="ledger-title">
+            <h2>Ведомость студентов</h2>
+            <span class="record-count" aria-label="Записей: 1">1</span>
+        </div>
+        <div class="filter-form">
+            <select name="group_id" aria-label="Группа" class="form-select">
+                <option value="">Все группы</option>
+                
+                    <option value="1" >ИС-21</option>
+                
+                    <option value="2" selected>ПР-22</option>
+                
+                    <option value="3" >ДЗ-23</option>
+                
+            </select>
+            <button type="button" class="btn btn-primary btn-sm">Фильтр</button>
+        </div>
+    </div>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Ведомость студентов">
+    <table class="table table-striped students-table">
+        <thead>
+            <tr>
+                <th scope="col">№</th>
+                <th scope="col">Имя</th>
+                <th scope="col">Возраст</th>
+                <th scope="col">Email</th>
+                <th scope="col">Группа</th>
+                <th scope="col">Студ. билет</th>
+                <th scope="col">Курсы</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>2</td>
+                <td>Дмитрий Орлов</td>
+                <td>20</td>
+                <td>dmitry@example.net</td>
+                <td><span class="badge bg-info">ПР-22</span></td>
+                <td>
+                    
+                        <span class="text-muted">Не выдан</span>
+                    
+                </td>
+                <td>
+                    <span class="badge bg-secondary">Веб-разработка</span>
+                </td>
+                
+            </tr>
+            
+        </tbody>
+    </table>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="empty" aria-labelledby="empty-caption">
+        <h2 class="catalog-caption" id="empty-caption">Пустой список</h2>
+<div class="container screen-body">
+<div class="page-heading">
+    <h1 class="page-title">Курсы</h1>
+    <div class="station-signal" aria-hidden="true">
+        
+        <span style="--level: 10%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 26%"></span>
+        
+        <span style="--level: 13%"></span>
+        
+        <span style="--level: 37%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 34%"></span>
+        
+        <span style="--level: 69%"></span>
+        
+        <span style="--level: 92%"></span>
+        
+        <span style="--level: 48%"></span>
+        
+        <span style="--level: 65%"></span>
+        
+        <span style="--level: 98%"></span>
+        
+        <span style="--level: 79%"></span>
+        
+        <span style="--level: 45%"></span>
+        
+        <span style="--level: 70%"></span>
+        
+        <span style="--level: 42%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 28%"></span>
+        
+        <span style="--level: 38%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 23%"></span>
+        
+        <span style="--level: 12%"></span>
+        
+    </div>
+</div>
+
+
+<div class="course-workspace">
+    <section class="ledger" aria-labelledby="empty-courses-ledger">
+        <div class="card-heading">
+            <div class="ledger-title">
+                <h2 id="empty-courses-ledger">Реестр курсов</h2>
+                <span class="record-count" aria-label="Записей: 0">0</span>
+            </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="empty-courses-ledger">
+            <table class="table table-striped courses-table">
+                <thead>
+                    <tr>
+                        <th scope="col">№</th>
+                        <th scope="col">Название</th>
+                        <th scope="col">Цена</th>
+                        <th scope="col">Описание</th>
+                        <th scope="col">Студентов</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr><td class="text-muted" colspan="5">Записей пока нет.</td></tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="alert" aria-labelledby="alert-caption">
+        <h2 class="catalog-caption" id="alert-caption">Ошибка сохранения</h2>
+<div class="container screen-body">
+<div class="alert-danger" role="alert">Группа с таким названием уже существует.</div>
+        
+        
+
+<div class="page-heading">
+    <h1 class="page-title">Группы</h1>
+    <div class="station-signal" aria-hidden="true">
+        
+        <span style="--level: 10%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 26%"></span>
+        
+        <span style="--level: 13%"></span>
+        
+        <span style="--level: 37%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 34%"></span>
+        
+        <span style="--level: 69%"></span>
+        
+        <span style="--level: 92%"></span>
+        
+        <span style="--level: 48%"></span>
+        
+        <span style="--level: 65%"></span>
+        
+        <span style="--level: 98%"></span>
+        
+        <span style="--level: 79%"></span>
+        
+        <span style="--level: 45%"></span>
+        
+        <span style="--level: 70%"></span>
+        
+        <span style="--level: 42%"></span>
+        
+        <span style="--level: 57%"></span>
+        
+        <span style="--level: 28%"></span>
+        
+        <span style="--level: 38%"></span>
+        
+        <span style="--level: 17%"></span>
+        
+        <span style="--level: 23%"></span>
+        
+        <span style="--level: 12%"></span>
+        
+    </div>
+</div>
+
+
+
+<div class="card intake mb-4">
+    <h2>Создать новую группу</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <label for="alert-groups-name">Название группы</label>
+            <input type="text" id="alert-groups-name" name="name" maxlength="50" class="form-control" placeholder="Название группы (напр. ИС-21)" required>
+        </div>
+        <div class="col-md-2"><button type="button" class="btn btn-primary w-100">Создать</button></div>
+    </div>
+</div>
+
+
+<div class="card ledger">
+    <div class="card-heading">
+        <div class="ledger-title">
+            <h2>Реестр групп</h2>
+            <span class="record-count" aria-label="Записей: 3">3</span>
+        </div>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Реестр групп">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">№</th>
+                <th scope="col">Название группы</th>
+                <th scope="col">Кол-во студентов</th>
+                <th scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>1</td>
+                <td><strong>ИС-21</strong></td>
+                <td>1 чел.</td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+            <tr>
+                <td>2</td>
+                <td><strong>ПР-22</strong></td>
+                <td>1 чел.</td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+            <tr>
+                <td>3</td>
+                <td><strong>ДЗ-23</strong></td>
+                <td>0 чел.</td>
+                
+                
+<td>
+    <div class="row-actions">
+        <a class="btn btn-sm btn-warning">Изменить</a>
+        <div class="m-0">
+            <button type="button" class="btn btn-sm btn-danger">Удалить</button>
+        </div>
+    </div>
+</td>
+
+                
+            </tr>
+            
+        </tbody>
+    </table>
+    </div>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="form-error" aria-labelledby="form-error-caption">
+        <h2 class="catalog-caption" id="form-error-caption">Ошибка заполнения формы</h2>
+<div class="container screen-body">
+<div class="card form-panel">
+    <h1 class="panel-title">Проверьте данные в форме</h1>
+    <ul>
+        
+        <li>Введите корректный email.</li>
+        
+        <li>Укажите возраст от 16 лет.</li>
+        
+    </ul>
+    <a class="btn btn-primary">Вернуться к форме</a>
+</div>
+</div>
+    </section>
+
+    <section class="catalog-screen" id="login-error" aria-labelledby="login-error-caption">
+        <h2 class="catalog-caption" id="login-error-caption">Неверный логин или пароль</h2>
+<div class="container screen-body">
+<div class="alert-danger" role="alert">Неверный логин или пароль.</div>
+        
+        
+<div class="form-panel form-panel-compact">
+    <div class="card">
+        <h1 class="panel-title">Вход в систему</h1>
+        <div>
+            <div class="mb-2">
+                <label for="login-error-login-username">Логин</label><input type="text" id="login-error-login-username" name="username" maxlength="50" autocomplete="username" class="form-control" placeholder="Логин" required>
+            </div>
+            <div class="mb-2">
+                <label for="login-error-login-password">Пароль</label><input type="password" id="login-error-login-password" name="password" maxlength="256" autocomplete="current-password" class="form-control" placeholder="Пароль" required>
+            </div>
+            <button type="button" class="btn btn-primary w-100 mb-2">Войти</button>
+        </div>
+        <div class="form-links">
+            <a style="font-size: 0.9rem;">Нет аккаунта? Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
+</div>
+    </section>
+</main>
+</body>
+</html>

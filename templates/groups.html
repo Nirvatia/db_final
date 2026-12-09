@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, row_actions, page_heading with context %}
+{% block title %}Группы · Студенческое радио{% endblock %}
+{% block content %}
+{{ page_heading("Группы") }}
+
+{% if user.is_admin %}
+<div class="card intake mb-4">
+    <h2>Создать новую группу</h2>
+    <form action="/groups/add" method="post" class="row">
+        {{ csrf() }}
+        <div class="col-md-4">
+            <label for="groups-name">Название группы</label>
+            <input type="text" id="groups-name" name="name" maxlength="50" class="form-control" placeholder="Название группы (напр. ИС-21)" required>
+        </div>
+        <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Создать</button></div>
+    </form>
+</div>
+{% endif %}
+
+<div class="card ledger">
+    <div class="card-heading">
+        <div class="ledger-title">
+            <h2>Реестр групп</h2>
+            <span class="record-count" aria-label="Записей: {{ groups | length }}">{{ groups | length }}</span>
+        </div>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Реестр групп">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">№</th>
+                <th scope="col">Название группы</th>
+                <th scope="col">Кол-во студентов</th>
+                {% if user.is_admin %}<th scope="col">Действия</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for g in groups %}
+            <tr>
+                <td>{{ g.group_id }}</td>
+                <td><strong>{{ g.name }}</strong></td>
+                <td>{{ g.students | length }} чел.</td>
+                {% if user.is_admin %}
+                {{ row_actions("/groups/" ~ g.group_id) }}
+                {% endif %}
+            </tr>
+            {% else %}
+            <tr><td class="text-muted" colspan="{{ 4 if user.is_admin else 3 }}">Записей пока нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}
