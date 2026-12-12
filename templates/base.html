@@ -15,7 +15,7 @@
     <link href="{{ url_for('static', path='peremena.css') }}" rel="stylesheet">
     <script defer src="{{ url_for('static', path='app.js') }}"></script>
 </head>
-<body>
+<body{% block body_attrs %}{% endblock %}>
     <header class="masthead">
         <div class="container masthead-inner">
             <a class="brand" href="/">

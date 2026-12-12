@@ -342,6 +342,25 @@ main.container {
 .form-panel-compact {
   max-width: 410px;
 }
+/* Центрирование формы входа в области под шапкой. */
+.login-page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+}
+
+.login-page main.container {
+  display: grid;
+  grid-template-columns: minmax(0, 410px);
+  place-content: center;
+  padding-block: 24px;
+}
+
+.login-page .form-panel,
+.login-page .alert-danger {
+  width: 100%;
+}
+
 .form-panel .card {
   border: 0;
   padding: 0;
