@@ -4,17 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Студенческое радио{% endblock %}</title>
-    <meta name="theme-color" content="#151020">
-    <link href="{{ url_for('static', path='radio.css') }}" rel="stylesheet">
+    <title>{% block title %}Перемена{% endblock %}</title>
+    <meta name="theme-color" content="#211b18">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Unbounded:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="{{ url_for('static', path='peremena.css') }}" rel="stylesheet">
     <script defer src="{{ url_for('static', path='app.js') }}"></script>
 </head>
 <body>
     <header class="masthead">
         <div class="container masthead-inner">
             <a class="brand" href="/">
-                <span class="brand-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span class="brand-name">Студенческое<br>радио</span>
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">Перемена</span>
             </a>
             {% if user %}
             <nav class="tabs" aria-label="Основная навигация">
